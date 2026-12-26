@@ -173,6 +173,21 @@
       <div class="item"><span class="num">16</span>𝗧𝘂𝗰𝗵 𝗖𝗿𝗲𝗲𝗻 𝗕𝗼𝗼𝘀𝘁 🖐️</div>
     </div>
   </section>
+
+  <section id="newyear-free" class="wrap">
+    <div class="formbox" style="border:1px solid #168cff;text-align:center">
+      <h2>🎆 NEW YEAR <span style="color:#168cff">FREE REGEDIT</span></h2>
+      <p class="hint">Celebrate the New Year with SHIFU OPTIMIZE</p>
+      <a class="cta" href="https://whatsapp.com/channel/0029Vb9jS03Jf05f95zJg71s" target="_blank" rel="noopener">DOWNLOAD</a>
+      <div style="margin-top:16px;padding:14px;border:1px solid rgba(22,140,255,.35);border-radius:12px;background:rgba(22,140,255,.07)">
+        <p style="margin:0 0 10px;font-weight:700">EXTRACT PASSWORD</p>
+        <code id="extractPass" style="display:block;font-size:18px;font-weight:800;letter-spacing:1px;color:#fff;margin-bottom:12px">MASTERSHIFU</code>
+        <button type="button" class="buy" id="copyPass" style="width:100%">COPY PASSWORD</button>
+        <p id="copyStatus" aria-live="polite" style="margin:9px 0 0;font-size:12px;color:#8dccff"></p>
+      </div>
+    </div>
+  </section>
+
 <section id="buy" class="wrap">
     <div class="formbox">
       <h2>ORDER <span style="color:#168cff">NOW</span></h2>
@@ -279,6 +294,27 @@
     const isHidden = list.classList.toggle("collapsed");
     this.textContent = isHidden ? "SHOW 16 ITEMS ▼" : "HIDE 22 ITEMS ▲";
     this.setAttribute("aria-expanded", String(!isHidden));
+  });
+
+
+  // Copy the New Year free pack extraction password.
+  document.getElementById("copyPass").addEventListener("click", async function() {
+    const password = document.getElementById("extractPass").textContent.trim();
+    const status = document.getElementById("copyStatus");
+    try {
+      await navigator.clipboard.writeText(password);
+      status.textContent = "PASSWORD COPIED! ✅";
+    } catch (error) {
+      const field = document.createElement("textarea");
+      field.value = password;
+      field.style.position = "fixed";
+      field.style.opacity = "0";
+      document.body.appendChild(field);
+      field.select();
+      const copied = document.execCommand("copy");
+      field.remove();
+      status.textContent = copied ? "PASSWORD COPIED! ✅" : "Please copy: " + password;
+    }
   });
 
   document.getElementById("orderForm").addEventListener("submit", function(event) {
